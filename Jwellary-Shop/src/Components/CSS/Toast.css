@@ -1,0 +1,132 @@
+.jz-toast-stack {
+  position: fixed;
+  top: 124px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.jz-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #ffffff;
+  color: #172424;
+  border-radius: 10px;
+  border: 1px solid #ece2d0;
+  border-left: 4px solid #083f3f;
+  box-shadow: 0 14px 35px rgba(8, 63, 63, 0.16);
+  animation: jzToastSlideIn 0.25s ease forwards;
+}
+
+.jz-toast--cart {
+  border-left-color: #083f3f;
+}
+
+.jz-toast--wishlist {
+  border-left-color: #b68a4a;
+}
+
+.jz-toast--success {
+  border-left-color: #198754;
+}
+
+.jz-toast--error {
+  border-left-color: #c0392b;
+}
+
+.jz-toast-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  background: #f5efe3;
+  color: #083f3f;
+}
+
+.jz-toast--wishlist .jz-toast-icon {
+  background: #fdf6ea;
+  color: #b68a4a;
+}
+
+.jz-toast--success .jz-toast-icon {
+  background: #eaf7ef;
+  color: #198754;
+}
+
+.jz-toast--error .jz-toast-icon {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.jz-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.jz-toast-body p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1c2b2b;
+}
+
+.jz-toast-action {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b68a4a;
+  text-decoration: none;
+}
+
+.jz-toast-action:hover {
+  color: #083f3f;
+  text-decoration: underline;
+}
+
+.jz-toast-close {
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jz-toast-close:hover {
+  color: #191919;
+}
+
+@keyframes jzToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (max-width: 576px) {
+  .jz-toast-stack {
+    top: auto;
+    bottom: 18px;
+    right: 16px;
+  }
+}
